@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "8443:8443"
+    networks:
+      - webauthn-net
+
+  client:
+    build:
+      context: ./client
+      args:
+        REACT_APP_API_URL: https://localhost:8443
+    ports:
+      - "3443:3443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - server
+    networks:
+      - webauthn-net
+
+networks:
+  webauthn-net:
+    driver: bridge

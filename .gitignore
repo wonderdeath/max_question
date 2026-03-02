@@ -1,0 +1,20 @@
+# Certificates and keys
+certs/
+server/src/main/resources/keystore.p12
+
+# Java
+target/
+*.class
+*.jar
+
+# Node
+client/node_modules/
+client/build/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store

@@ -1,0 +1,22 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:keystore.p12
+    key-store-password: changeit
+    key-store-type: PKCS12
+    key-alias: localhost
+
+webauthn:
+  rp-id: localhost
+  rp-name: WebAuthn Demo
+  origin: https://localhost:3443
+
+jwt:
+  secret: webauthn-demo-jwt-secret-key-that-is-long-enough-for-hs256-algorithm
+  expiration-ms: 3600000
+
+spring:
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
